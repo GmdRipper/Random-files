@@ -212,7 +212,6 @@ Spawner.runEntity = function(entityTable)
     -- Mute entity on spawn
 
     if CG:FindFirstChild("JumpscareGui") or ((Plr.PlayerGui:FindFirstChild("MainUI"):FindFirstChild("Death"):FindFirstChild("HelpfulDialogue") or Plr.PlayerGui:FindFirstChild("MainUI"):FindFirstChild("Death"):FindFirstChild("HelpfulDialog")).Visible and not (Plr.PlayerGui.MainUI:FindFirstChild("DeathPanel") or Plr.PlayerGui.MainUI:FindFirstChild("DeathPanelDead")).Visible) then
-        warn("on death screen, mute entity")
 
         for _, v in next, entityModel:GetDescendants() do
             if v.ClassName == "Sound" and v.Playing then
@@ -297,7 +296,6 @@ Spawner.runEntity = function(entityTable)
 
                         -- Mute entity
 
-                        warn("mute entity")
 
                         for _, v in next, entityModel:GetDescendants() do
                             if v.ClassName == "Sound" and v.Playing then
@@ -332,7 +330,6 @@ Spawner.runEntity = function(entityTable)
                         task.spawn(function()
                             repeat task.wait() until ((Plr.PlayerGui:FindFirstChild("MainUI") or Plr.PlayerGui):FindFirstChild("DeathPanel") or (Plr.PlayerGui:FindFirstChild("MainUI") or Plr.PlayerGui):FindFirstChild("DeathPanelDead")).Visible
 
-                            warn("unmute entity:", entityModel)
 
                             for _, v in next, entityModel:GetDescendants() do
                                 if v.ClassName == "Sound" then
@@ -393,7 +390,6 @@ Spawner.runEntity = function(entityTable)
     -- Destroy
 
     if not entityModel:GetAttribute("NoAI") then
-       warn("despawned")
         for _, v in next, entityTable.Connections do
             v:Disconnect()
         end
